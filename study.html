@@ -49,13 +49,12 @@
   </div>
   <footer>付款后通过微信发送全部课件，永久学习 🌟</footer>
 </div>
+<script src="buy.js"></script>
 <script>
   var LESSONS=[{"day": 1, "title": "开启泰语你好与谢谢", "tier": "free"}, {"day": 2, "title": "自我介绍我叫…", "tier": "t99"}, {"day": 3, "title": "你好吗我很好", "tier": "t99"}, {"day": 4, "title": "对不起与请", "tier": "full"}, {"day": 5, "title": "数字 0–10 与“多少钱”", "tier": "full"}, {"day": 6, "title": "数字 11–100 与买东西", "tier": "full"}, {"day": 7, "title": "第一周复习 + 礼貌之道", "tier": "full"}, {"day": 8, "title": "我从哪里来国籍", "tier": "full"}, {"day": 9, "title": "我的家人", "tier": "full"}, {"day": 10, "title": "时间与星期", "tier": "full"}, {"day": 11, "title": "餐厅点餐(上)", "tier": "full"}, {"day": 12, "title": "味道与口味", "tier": "full"}, {"day": 13, "title": "饮料与水果", "tier": "full"}, {"day": 14, "title": "第二周复习餐厅全流程", "tier": "full"}, {"day": 15, "title": "问路与方向", "tier": "full"}, {"day": 16, "title": "交通与打车", "tier": "full"}, {"day": 17, "title": "酒店住宿", "tier": "full"}, {"day": 18, "title": "购物与砍价进阶", "tier": "full"}, {"day": 19, "title": "颜色与大小", "tier": "full"}, {"day": 20, "title": "紧急求助", "tier": "full"}, {"day": 21, "title": "第三周复习旅游一天", "tier": "full"}, {"day": 22, "title": "喜欢与不喜欢", "tier": "full"}, {"day": 23, "title": "天气与季节", "tier": "full"}, {"day": 24, "title": "身体不适与看病", "tier": "full"}, {"day": 25, "title": "约时间与邀约", "tier": "full"}, {"day": 26, "title": "打电话", "tier": "full"}, {"day": 27, "title": "赞美与情感表达", "tier": "full"}, {"day": 28, "title": "告别与祝福", "tier": "full"}, {"day": 29, "title": "综合情景游客的一天", "tier": "full"}, {"day": 30, "title": "毕业大复习 + 结业测验", "tier": "full"}];
   var weeks=[{n:"第一周 · 打招呼与基础",r:[1,7]},{n:"第二周 · 餐厅与美食",r:[8,14]},{n:"第三周 · 出行与旅游",r:[15,21]},{n:"第四周 · 进阶与综合",r:[22,30]}];
-  /* 购买链接：填你的微信小店商品链接 */
-  var BUY_99="", BUY_199="";
-  function go99(){ BUY_99?window.open(BUY_99,'_blank'):alert('¥9.9 体验装购买链接还没填～'); }
-  function go199(){ BUY_199?window.open(BUY_199,'_blank'):alert('¥199 全课购买链接还没填～'); }
+  function go99(){ openBuy('99'); }
+  function go199(){ openBuy('199'); }
   document.getElementById('buy99').onclick=go99;
   document.getElementById('buy199').onclick=go199;
   var listEl=document.getElementById('list');

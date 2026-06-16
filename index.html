@@ -135,14 +135,10 @@
   <footer>30天泰语开口说 · 视频版 + 自学交互版 · © 2026</footer>
 </div>
 
+<script src="buy.js"></script>
 <script>
-  /* 把购买链接换成你的微店/付款链接即可 */
-  var BUY_99 = "";   // ¥9.9 体验装付款链接
-  var BUY_199 = "";  // ¥199 全课付款链接
-  function buy199(){ if(BUY_199){ window.open(BUY_199,'_blank'); } else { alert('¥199 全课购买链接还没填～在代码底部把 BUY_199 改成你的微店/付款链接即可。'); } }
-  function buy99(){ if(BUY_99){ window.open(BUY_99,'_blank'); } else { alert('¥9.9 体验装购买链接还没填～在代码底部把 BUY_99 改成付款链接即可。'); } }
-  document.getElementById('buyBtn').onclick=buy199;
-  document.getElementById('buy99').onclick=buy99;
+  document.getElementById('buyBtn').onclick=function(){openBuy('199');};
+  document.getElementById('buy99').onclick=function(){openBuy('99');};
 </script>
 </body>
 </html>
