@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>30天泰语开口说 · 视频试看</title>
+<style>
+  :root{--bg:#F2EDE1;--bg2:#FBF9F3;--card:#fff;--brand:#0D2A4A;--accent:#B8860B;--accent2:#D4A574;--text:#1A1A1A;--soft:#4A4A4A;--muted:#8C8C8C;--line:#E5E0D5;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.6}
+  .app{max-width:1000px;margin:0 auto}a{text-decoration:none;color:inherit}
+  .top{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  .top .home{font-size:14px;color:var(--brand);font-weight:600}.top .ttl{font-family:var(--serif);font-weight:700;color:var(--brand);font-size:16px}
+  .switch{margin-left:auto;display:flex;background:#eceadf;border-radius:10px;padding:3px}
+  .switch button{border:none;background:none;font-size:13px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .switch button.on{background:var(--brand);color:#fff}
+  .player-wrap{background:#000;position:sticky;top:51px;z-index:20}
+  .stage{display:flex;justify-content:center;background:#000}
+  video{display:block;background:#000;width:100%}.stage.desktop video{aspect-ratio:16/9}.stage.mobile video{width:auto;height:64vh;max-width:100%}
+  .nowbar{background:#111;color:#fff;padding:9px 16px;display:flex;align-items:center;gap:10px}
+  .nowbar .b{background:var(--accent);font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;flex:none}.nowbar .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .banner{background:linear-gradient(135deg,#0D2A4A,#1c4a7a);color:#fff;text-align:center;padding:16px;font-size:14px}
+  .banner b{color:#F5D58A}
+  .sec{font-size:13px;font-weight:700;color:var(--accent);padding:18px 18px 8px;letter-spacing:1px}
+  .list{padding:0 12px}
+  .lesson{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.15s}
+  .lesson:active{transform:scale(.99)}.lesson.active{border-color:var(--accent);background:#FBF6EA}
+  .num{width:40px;height:40px;border-radius:10px;background:#f0f1f4;color:var(--brand);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+  .num small{font-size:9px;color:var(--muted);font-weight:600}.num b{font-size:16px}
+  .lesson.active .num{background:var(--brand);color:#fff}.lesson.active .num small{color:#cbd5e1}
+  .li{flex:1;min-width:0}.li .lt{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .ld{font-size:12px;color:var(--muted)}
+  .tagf{font-size:11px;font-weight:700;color:#4F7A52;background:#EAF2EA;padding:3px 8px;border-radius:6px;flex:none}
+  .tag99{font-size:11px;font-weight:700;color:#B8860B;background:#FBF1DC;padding:3px 8px;border-radius:6px;flex:none}
+  .tagfull{font-size:11px;font-weight:700;color:#8C8C8C;background:#eee;padding:3px 8px;border-radius:6px;flex:none}
+  .lock{opacity:.62}
+  .buybar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;padding:12px 16px;z-index:25}
+  .buybar a{flex:1;text-align:center;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer}
+  .b99{background:#FBF1DC;color:#B8860B;border:1px solid var(--accent2)}
+  .b199{background:linear-gradient(135deg,#D4A574,#B8860B);color:#fff}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 18px 40px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home" href="index.html">← 首页</a><span class="ttl">🇹🇭 视频课</span>
+    <div class="switch"><button id="mDesk">💻 横屏</button><button id="mMob">📱 竖屏</button></div>
+  </div>
+  <div class="player-wrap">
+    <div class="stage" id="stage"><video id="player" controls playsinline preload="metadata"></video></div>
+    <div class="nowbar"><span class="b" id="nb">Day 1</span><span class="t" id="nt">免费试看第 1 节</span></div>
+  </div>
+  <div class="banner">第 1 节免费试看 · 第 2–3 节 <b>¥9.9</b> 体验 · 全部 30 节 + 自学课件 <b>¥199</b></div>
+  <div id="list"></div>
+  <div class="buybar">
+    <a class="b99" id="buy99">¥9.9 解锁体验装</a>
+    <a class="b199" id="buy199">¥199 购买全课</a>
+  </div>
+  <footer>付款后通过微信发送全部课程，永久学习 🌟</footer>
+</div>
+<script>
+  var LESSONS=[{"day": 1, "title": "开启泰语你好与谢谢", "free": true, "tier": "free"}, {"day": 2, "title": "自我介绍我叫…", "free": true, "tier": "t99"}, {"day": 3, "title": "你好吗我很好", "free": true, "tier": "t99"}, {"day": 4, "title": "对不起与请", "free": false, "tier": "full"}, {"day": 5, "title": "数字 0–10 与“多少钱”", "free": false, "tier": "full"}, {"day": 6, "title": "数字 11–100 与买东西", "free": false, "tier": "full"}, {"day": 7, "title": "第一周复习 + 礼貌之道", "free": false, "tier": "full"}, {"day": 8, "title": "我从哪里来国籍", "free": false, "tier": "full"}, {"day": 9, "title": "我的家人", "free": false, "tier": "full"}, {"day": 10, "title": "时间与星期", "free": false, "tier": "full"}, {"day": 11, "title": "餐厅点餐(上)", "free": false, "tier": "full"}, {"day": 12, "title": "味道与口味", "free": false, "tier": "full"}, {"day": 13, "title": "饮料与水果", "free": false, "tier": "full"}, {"day": 14, "title": "第二周复习餐厅全流程", "free": false, "tier": "full"}, {"day": 15, "title": "问路与方向", "free": false, "tier": "full"}, {"day": 16, "title": "交通与打车", "free": false, "tier": "full"}, {"day": 17, "title": "酒店住宿", "free": false, "tier": "full"}, {"day": 18, "title": "购物与砍价进阶", "free": false, "tier": "full"}, {"day": 19, "title": "颜色与大小", "free": false, "tier": "full"}, {"day": 20, "title": "紧急求助", "free": false, "tier": "full"}, {"day": 21, "title": "第三周复习旅游一天", "free": false, "tier": "full"}, {"day": 22, "title": "喜欢与不喜欢", "free": false, "tier": "full"}, {"day": 23, "title": "天气与季节", "free": false, "tier": "full"}, {"day": 24, "title": "身体不适与看病", "free": false, "tier": "full"}, {"day": 25, "title": "约时间与邀约", "free": false, "tier": "full"}, {"day": 26, "title": "打电话", "free": false, "tier": "full"}, {"day": 27, "title": "赞美与情感表达", "free": false, "tier": "full"}, {"day": 28, "title": "告别与祝福", "free": false, "tier": "full"}, {"day": 29, "title": "综合情景游客的一天", "free": false, "tier": "full"}, {"day": 30, "title": "毕业大复习 + 结业测验", "free": false, "tier": "full"}];
+  var weeks=[{n:"第一周 · 打招呼与基础",r:[1,7]},{n:"第二周 · 餐厅与美食",r:[8,14]},{n:"第三周 · 出行与旅游",r:[15,21]},{n:"第四周 · 进阶与综合",r:[22,30]}];
+  var mode=window.innerWidth>=768?"desktop":"mobile";
+  var cur=LESSONS[0];
+  var player=document.getElementById('player'),stage=document.getElementById('stage'),nb=document.getElementById('nb'),nt=document.getElementById('nt'),listEl=document.getElementById('list');
+  /* 购买链接：填你的微店/付款链接 */
+  var BUY_99="", BUY_199="";
+  function go99(){ BUY_99?window.open(BUY_99,'_blank'):alert('¥9.9 体验装购买链接还没填～在代码里把 BUY_99 改成付款链接。'); }
+  function go199(){ BUY_199?window.open(BUY_199,'_blank'):alert('¥199 全课购买链接还没填～在代码里把 BUY_199 改成付款链接。'); }
+  document.getElementById('buy99').onclick=go99;
+  document.getElementById('buy199').onclick=go199;
+
+  weeks.forEach(function(w){
+    var s=document.createElement('div');s.className='sec';s.textContent=w.n;listEl.appendChild(s);
+    var box=document.createElement('div');box.className='list';
+    LESSONS.filter(function(l){return l.day>=w.r[0]&&l.day<=w.r[1];}).forEach(function(l){
+      var row=document.createElement('div');row.className='lesson'+(l.tier==='free'?'':' lock');row.dataset.day=l.day;
+      var tag = l.tier==='free'?'<span class="tagf">免费</span>':(l.tier==='t99'?'<span class="tag99">¥9.9</span>':'<span class="tagfull">🔒 ¥199</span>');
+      row.innerHTML='<div class="num"><small>DAY</small><b>'+l.day+'</b></div><div class="li"><div class="lt">'+l.title+'</div><div class="ld">第 '+l.day+' 天</div></div>'+tag;
+      row.onclick=function(){ if(l.tier==='free'){play(l,true);} else if(l.tier==='t99'){go99();} else {go199();} };
+      box.appendChild(row);
+    });
+    listEl.appendChild(box);
+  });
+
+  function srcFor(l){ return mode==='desktop'?('h'+l.day+'.mp4'):('v'+l.day+'.mp4'); }
+  function applyMode(){ stage.className='stage '+mode; document.getElementById('mDesk').classList.toggle('on',mode==='desktop'); document.getElementById('mMob').classList.toggle('on',mode==='mobile'); }
+  function play(l,scroll){ cur=l; player.src=srcFor(l); player.load(); player.play(); nb.textContent='Day '+l.day; nt.textContent=l.title; document.querySelectorAll('.lesson').forEach(function(r){r.classList.toggle('active',r.dataset.day==l.day);}); if(scroll)window.scrollTo({top:0,behavior:'smooth'}); }
+  function switchMode(m){ if(m===mode)return; var t=player.currentTime,wp=!player.paused; mode=m; applyMode(); player.src=srcFor(cur); player.load(); player.addEventListener('loadedmetadata',function once(){try{player.currentTime=t;}catch(e){} if(wp)player.play(); player.removeEventListener('loadedmetadata',once);}); }
+  document.getElementById('mDesk').onclick=function(){switchMode('desktop');};
+  document.getElementById('mMob').onclick=function(){switchMode('mobile');};
+  applyMode(); cur=LESSONS[0]; player.src=srcFor(cur); document.querySelector('.lesson').classList.add('active');
+</script>
+</body>
+</html>

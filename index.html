@@ -2,498 +2,148 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>智学 AI · 智能教育课件平台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>30天泰语开口说 · 零基础到日常对话</title>
 <style>
   :root{
-    --indigo:#4f46e5; --indigo-d:#3730a3; --violet:#7c3aed;
-    --sky:#0ea5e9; --cyan:#06b6d4; --amber:#f59e0b;
-    --ink:#0f172a; --slate:#475569; --mut:#64748b;
-    --bg:#f8fafc; --line:#e2e8f0; --card:#ffffff;
-    --grad:linear-gradient(120deg,#4f46e5,#7c3aed 45%,#06b6d4);
-    --shadow:0 10px 30px -12px rgba(15,23,42,.15);
-    --shadow-lg:0 24px 60px -18px rgba(79,70,229,.30);
+    --bg:#F2EDE1; --bg2:#FBF9F3; --card:#FFFFFF; --card2:#F7F3EA;
+    --brand:#0D2A4A; --accent:#B8860B; --accent2:#D4A574;
+    --text:#1A1A1A; --soft:#4A4A4A; --muted:#8C8C8C; --line:#E5E0D5;
+    --serif:"Noto Serif SC","Songti SC",serif;
+    --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:var(--sans);color:var(--text);
+    background:radial-gradient(1100px 650px at 85% -8%,#FBF7ED,transparent),
+               radial-gradient(900px 600px at -8% 108%,#F1E9D8,transparent),var(--bg);
+    line-height:1.7;min-height:100vh}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
   a{text-decoration:none;color:inherit}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-  /* Nav */
-  header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(12px);background:rgba(248,250,252,.8);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-  .logo .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:var(--shadow-lg)}
-  .navlinks{display:flex;gap:34px;font-size:15px;color:var(--slate);font-weight:500}
-  .navlinks a:hover{color:var(--indigo)}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:12px;padding:11px 22px;cursor:pointer;border:none;transition:.2s;font-size:15px}
-  .btn-primary{background:var(--grad);color:#fff;box-shadow:var(--shadow-lg)}
-  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
-  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
-  .nav-cta{display:flex;gap:12px;align-items:center}
-  .menu-btn{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink)}
-
-  /* Hero */
-  .hero{position:relative;overflow:hidden;padding:96px 0 80px}
-  .hero::before{content:"";position:absolute;top:-200px;right:-160px;width:560px;height:560px;background:radial-gradient(circle,rgba(124,58,237,.18),transparent 60%);border-radius:50%}
-  .hero::after{content:"";position:absolute;bottom:-220px;left:-160px;width:560px;height:560px;background:radial-gradient(circle,rgba(6,182,212,.16),transparent 60%);border-radius:50%}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .pill{display:inline-flex;align-items:center;gap:8px;background:#eef2ff;color:var(--indigo);font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:22px}
-  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);animation:pulse 1.8s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-  h1{font-size:54px;line-height:1.12;font-weight:850;letter-spacing:-1px;margin-bottom:22px}
-  .sub{font-size:18px;color:var(--slate);max-width:520px;margin-bottom:32px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
-  .trust{display:flex;gap:30px;flex-wrap:wrap}
-  .trust .n{font-size:26px;font-weight:800}
-  .trust .l{font-size:13px;color:var(--mut)}
-
-  /* Hero visual */
-  .visual{position:relative;background:linear-gradient(160deg,#fff,#f1f5ff);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);padding:22px;transform:rotate(.5deg)}
-  .vbar{display:flex;gap:7px;margin-bottom:16px}
-  .vbar i{width:11px;height:11px;border-radius:50%;display:inline-block}
-  .vbar i:nth-child(1){background:#fb7185}.vbar i:nth-child(2){background:#fbbf24}.vbar i:nth-child(3){background:#34d399}
-  .vrow{display:flex;align-items:center;gap:12px;padding:13px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:11px;animation:rise .6s both}
-  .vrow:nth-child(3){animation-delay:.1s}.vrow:nth-child(4){animation-delay:.2s}.vrow:nth-child(5){animation-delay:.3s}
-  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .vicon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:18px;flex:none}
-  .vrow .t{font-weight:600;font-size:14px}
-  .vrow .d{font-size:12px;color:var(--mut)}
-  .vprog{margin-left:auto;font-size:12px;font-weight:700;color:var(--indigo)}
-
-  /* Section heads */
-  section{padding:88px 0}
-  .shead{text-align:center;max-width:680px;margin:0 auto 56px}
-  .shead .tag{font-size:14px;font-weight:700;color:var(--violet);letter-spacing:1px;text-transform:uppercase}
-  .shead h2{font-size:40px;font-weight:800;letter-spacing:-.5px;margin:12px 0 14px}
-  .shead p{font-size:17px;color:var(--slate)}
-
-  /* Features */
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;transition:.25s}
-  .feat:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
-  .feat .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff;margin-bottom:18px}
-  .feat h3{font-size:20px;font-weight:700;margin-bottom:10px}
-  .feat p{font-size:15px;color:var(--slate)}
-
-  /* Products */
-  #products{background:linear-gradient(180deg,#fff,#f4f6ff)}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-  .prod{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s}
-  .prod:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-  .prod .banner{height:110px;display:grid;place-items:center;color:#fff;font-size:38px}
-  .prod .body{padding:26px}
-  .prod h3{font-size:21px;font-weight:750;margin-bottom:8px}
-  .prod p{font-size:15px;color:var(--slate);margin-bottom:16px}
-  .prod .tags{display:flex;gap:8px;flex-wrap:wrap}
-  .ptag{font-size:12px;font-weight:600;color:var(--indigo);background:#eef2ff;padding:5px 11px;border-radius:8px}
-
-  /* Shop */
-  #shop{background:linear-gradient(180deg,#f4f6ff,#fff)}
-  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .item{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
-  .item:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-  .item .cover{height:140px;display:grid;place-items:center;color:#fff;font-size:40px;position:relative}
-  .item .lvl{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.22);backdrop-filter:blur(4px);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
-  .item .ibody{padding:22px;display:flex;flex-direction:column;flex:1}
-  .item h3{font-size:18px;font-weight:700;margin-bottom:6px}
-  .item .idesc{font-size:14px;color:var(--slate);margin-bottom:16px;flex:1}
-  .item .meta{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
-  .item .now{font-size:26px;font-weight:850;color:var(--indigo)}
-  .item .old{font-size:14px;color:var(--mut);text-decoration:line-through}
-  .item .sold{margin-left:auto;font-size:12px;color:var(--mut)}
-  .buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:12px;padding:12px;background:var(--grad);color:#fff;box-shadow:var(--shadow-lg);transition:.2s}
-  .buy:hover{transform:translateY(-2px);filter:brightness(1.05)}
-  .shop-note{text-align:center;font-size:13px;color:var(--mut);margin-top:28px}
-
-  /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
-  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px}
-  .step::before{counter-increment:s;content:"0" counter(s);font-size:46px;font-weight:850;color:#e0e7ff;position:absolute;top:18px;right:24px}
-  .step h3{font-size:19px;font-weight:700;margin:8px 0 10px}
-  .step p{font-size:15px;color:var(--slate)}
-
-  /* Stats band */
-  .band{background:var(--grad);border-radius:28px;padding:54px 40px;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;box-shadow:var(--shadow-lg)}
-  .band .n{font-size:42px;font-weight:850}
-  .band .l{font-size:14px;opacity:.9;margin-top:4px}
-
-  /* Pricing */
-  .grid3.price{align-items:stretch}
-  .plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column}
-  .plan.hot{border:2px solid var(--indigo);box-shadow:var(--shadow-lg);position:relative}
-  .plan.hot .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:5px 16px;border-radius:999px}
-  .plan h3{font-size:19px;font-weight:700}
-  .plan .price{font-size:42px;font-weight:850;margin:14px 0 4px}
-  .plan .price span{font-size:15px;font-weight:500;color:var(--mut)}
-  .plan .desc{font-size:14px;color:var(--mut);margin-bottom:22px}
-  .plan ul{list-style:none;margin-bottom:26px;flex:1}
-  .plan li{font-size:15px;color:var(--slate);padding:8px 0;display:flex;gap:10px;align-items:flex-start}
-  .plan li::before{content:"✓";color:var(--indigo);font-weight:800}
-
-  /* CTA */
-  .finalcta{text-align:center;background:var(--ink);border-radius:28px;padding:72px 40px;color:#fff;position:relative;overflow:hidden}
-  .finalcta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(124,58,237,.4),transparent 50%),radial-gradient(circle at 80% 80%,rgba(6,182,212,.35),transparent 50%)}
-  .finalcta *{position:relative}
-  .finalcta h2{font-size:38px;font-weight:850;margin-bottom:16px}
-  .finalcta p{font-size:18px;opacity:.85;margin-bottom:30px;max-width:560px;margin-left:auto;margin-right:auto}
-  .finalcta .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
-
-  /* Footer */
-  footer{padding:56px 0 36px;border-top:1px solid var(--line);margin-top:88px}
-  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:38px}
-  footer h4{font-size:14px;font-weight:700;margin-bottom:16px}
-  footer ul{list-style:none}
-  footer li{font-size:14px;color:var(--mut);padding:5px 0}
-  footer li a:hover{color:var(--indigo)}
-  .fbot{border-top:1px solid var(--line);padding-top:24px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  @media(max-width:900px){
-    .hero .wrap,.grid3,.grid2,.steps,.band,.fgrid{grid-template-columns:1fr}
-    h1{font-size:40px}.shead h2{font-size:31px}
-    .navlinks,.nav-cta .btn-ghost{display:none}
-    .menu-btn{display:block}
-    .band{padding:40px 26px}.band .n{font-size:34px}
-    .visual{transform:none}
-    section{padding:60px 0}
-  }
+  .hero{text-align:center;padding:56px 0 30px}
+  .flag{font-size:40px}
+  .brand-line{font-family:var(--serif);color:var(--accent);font-size:13px;letter-spacing:3px;margin:14px 0 6px}
+  h1{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--brand);letter-spacing:-.5px;line-height:1.25}
+  .sub{color:var(--soft);font-size:16px;margin-top:14px;max-width:540px;margin-left:auto;margin-right:auto}
+  .meta{display:flex;justify-content:center;gap:30px;margin-top:24px}
+  .meta b{display:block;font-family:var(--serif);font-size:26px;color:var(--brand);font-weight:700}
+  .meta span{font-size:12px;color:var(--muted)}
+  .modes-title{text-align:center;font-size:14px;color:var(--muted);margin:42px 0 4px;letter-spacing:1px}
+  .modes-title b{color:var(--accent)}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .mode{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;
+    display:flex;flex-direction:column;transition:.2s;box-shadow:0 10px 30px -20px rgba(13,42,74,.4);position:relative}
+  .mode:hover{transform:translateY(-5px);border-color:var(--accent2);box-shadow:0 20px 40px -24px rgba(13,42,74,.5)}
+  .mode .ribbon{position:absolute;top:14px;right:14px;background:#4F7A52;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .mode .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+  .mode.v .ic{background:#0D2A4A;color:#fff}
+  .mode.s .ic{background:linear-gradient(135deg,#B8860B,#D4A574);color:#fff}
+  .mode h3{font-family:var(--serif);font-size:21px;color:var(--brand);font-weight:700}
+  .mode .tg{font-size:12px;color:var(--accent);font-weight:600;margin:4px 0 12px;letter-spacing:.5px}
+  .mode p{font-size:14px;color:var(--soft);flex:1}
+  .mode .go{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--brand);color:#fff;font-weight:600;padding:12px;border-radius:12px;font-size:15px;transition:.2s;cursor:pointer}
+  .mode.s .go{background:linear-gradient(135deg,#B8860B,#C89B3C)}
+  .mode .go:hover{filter:brightness(1.08)}
+  .includes{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:34px}
+  .includes h4{font-family:var(--serif);font-size:15px;color:var(--brand);margin-bottom:14px;text-align:center}
+  .igrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px}
+  .igrid div{font-size:14px;color:var(--soft);display:flex;gap:9px;align-items:flex-start}
+  .igrid div::before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+  .outline{margin-top:36px}
+  .outline h4{font-family:var(--serif);font-size:16px;color:var(--brand);text-align:center;margin-bottom:16px}
+  .weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .week .wk{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px}
+  .week .wt{font-family:var(--serif);font-size:16px;color:var(--brand);margin:2px 0 6px;font-weight:700}
+  .week .wd{font-size:13px;color:var(--muted)}
+  .cta{text-align:center;margin:46px 0 20px;background:var(--brand);border-radius:22px;padding:40px 26px;color:#fff;position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;background:radial-gradient(circle,var(--accent),transparent 70%);opacity:.3}
+  .cta *{position:relative}
+  .cta h3{font-family:var(--serif);font-size:24px;font-weight:700}
+  .cta p{opacity:.85;font-size:14px;margin:8px 0 22px}
+  .cta a{display:inline-block;background:linear-gradient(135deg,#D4A574,#B8860B);color:#fff;font-weight:700;
+    padding:14px 36px;border-radius:999px;font-size:16px;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 44px}
+  @media(max-width:640px){.hero{padding:40px 0 20px}h1{font-size:29px}.modes,.weeks,.igrid{grid-template-columns:1fr}.meta{gap:22px}}
 </style>
 </head>
 <body>
-
-<header>
-  <nav class="wrap">
-    <div class="logo"><span class="mark">智</span>智学 AI</div>
-    <div class="navlinks">
-      <a href="#features">核心能力</a>
-      <a href="#products">产品矩阵</a>
-      <a href="#shop">课件商城</a>
-      <a href="#how">使用流程</a>
-      <a href="#pricing">价格方案</a>
-    </div>
-    <div class="nav-cta">
-      <a href="#pricing" class="btn btn-ghost">免费体验</a>
-      <a href="#cta" class="btn btn-primary">立即开始</a>
-      <button class="menu-btn" onclick="document.querySelector('.navlinks').style.display='flex'">☰</button>
-    </div>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="pill"><span class="dot"></span>AI 驱动 · 让备课快 10 倍</span>
-      <h1>用 AI 一键生成<br><span class="grad-text">高质量教学课件</span></h1>
-      <p class="sub">从课件设计、互动习题到数字教材，智学 AI 帮你把教学创意秒变成可直接上课的数字产品，让每一位老师都有自己的「智能教研助手」。</p>
-      <div class="hero-cta">
-        <a href="#cta" class="btn btn-primary">免费生成第一份课件 →</a>
-        <a href="#how" class="btn btn-ghost">▶ 观看演示</a>
-      </div>
-      <div class="trust">
-        <div><div class="n grad-text">12,000+</div><div class="l">注册教师</div></div>
-        <div><div class="n grad-text">80万+</div><div class="l">已生成课件</div></div>
-        <div><div class="n grad-text">4.9/5</div><div class="l">用户评分</div></div>
-      </div>
-    </div>
-    <div class="visual">
-      <div class="vbar"><i></i><i></i><i></i></div>
-      <div class="vrow">
-        <div class="vicon" style="background:var(--indigo)">✦</div>
-        <div><div class="t">正在生成：七年级《光合作用》课件</div><div class="d">AI 自动配图 + 知识点拆解</div></div>
-        <div class="vprog">100%</div>
-      </div>
-      <div class="vrow">
-        <div class="vicon" style="background:var(--cyan)">▤</div>
-        <div><div class="t">互动习题 · 12 道</div><div class="d">选择 / 填空 / 拖拽自动生成</div></div>
-        <div class="vprog">✓</div>
-      </div>
-      <div class="vrow">
-        <div class="vicon" style="background:var(--violet)">▷</div>
-        <div><div class="t">动画演示片段</div><div class="d">叶绿体能量转换 3D 动画</div></div>
-        <div class="vprog">✓</div>
-      </div>
-      <div class="vrow">
-        <div class="vicon" style="background:var(--amber)">⤓</div>
-        <div><div class="t">导出 PPT / H5 / PDF</div><div class="d">一键发布到课堂大屏</div></div>
-        <div class="vprog">就绪</div>
-      </div>
+<div class="wrap">
+  <div class="hero">
+    <div class="flag">🇹🇭</div>
+    <div class="brand-line">THAI IN 30 DAYS</div>
+    <h1>30天泰语开口说</h1>
+    <p class="sub">零基础也能学。每天一节，30天后在泰国旅行、点餐、砍价、问路，张口就来。</p>
+    <div class="meta">
+      <div><b>30</b><span>节课</span></div>
+      <div><b>4</b><span>周进阶</span></div>
+      <div><b>0</b><span>基础门槛</span></div>
     </div>
   </div>
-</section>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="wrap">
-    <div class="shead">
-      <span class="tag">核心能力</span>
-      <h2>一个平台，覆盖备课全流程</h2>
-      <p>不只是生成文字，更帮你产出可交互、可发布、贴合教学大纲的完整数字产品。</p>
-    </div>
-    <div class="grid3">
-      <div class="feat">
-        <div class="ic" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">✦</div>
-        <h3>智能课件生成</h3>
-        <p>输入课题与年级，AI 自动产出结构化课件：教学目标、重难点、配图与板书，符合课程标准。</p>
-      </div>
-      <div class="feat">
-        <div class="ic" style="background:linear-gradient(135deg,#06b6d4,#0ea5e9)">▤</div>
-        <h3>互动习题工坊</h3>
-        <p>按知识点自动出题，支持选择、填空、连线、拖拽等多种题型，附带详解与难度分级。</p>
-      </div>
-      <div class="feat">
-        <div class="ic" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)">▷</div>
-        <h3>多媒体与动画</h3>
-        <p>抽象概念自动转为动画、图表与情景动画，让学生一眼看懂复杂原理。</p>
-      </div>
-      <div class="feat">
-        <div class="ic" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">◷</div>
-        <h3>学情分析</h3>
-        <p>采集课堂答题数据，自动生成班级与个人学情报告，精准定位薄弱知识点。</p>
-      </div>
-      <div class="feat">
-        <div class="ic" style="background:linear-gradient(135deg,#10b981,#06b6d4)">⤓</div>
-        <h3>多格式导出</h3>
-        <p>课件一键导出为 PPT、H5 互动页、PDF 或视频，适配大屏、平板与线上教学。</p>
-      </div>
-      <div class="feat">
-        <div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#4f46e5)">⛭</div>
-        <h3>团队协作教研</h3>
-        <p>教研组共享资源库与模板，多人协同编辑，沉淀学校自己的数字教学资产。</p>
-      </div>
+  <div class="modes-title">两种学法 · <b>同一套课程</b>，随你挑</div>
+  <div class="modes">
+    <a class="mode v" href="video.html">
+      <div class="ribbon">第1节免费试看</div>
+      <div class="ic">📹</div>
+      <h3>视频版</h3>
+      <div class="tg">电脑横屏 / 手机竖屏 · 自动适配</div>
+      <p>30 节短视频，真人情景演示 + 发音示范。第 1 节免费试看，¥9.9 可解锁体验装。</p>
+      <span class="go">免费试看 →</span>
+    </a>
+    <div class="mode s">
+      <div class="ribbon" style="background:#B8860B">购买后解锁</div>
+      <div class="ic">📝</div>
+      <h3>自学交互版</h3>
+      <div class="tg">点读 · 打卡 · 测验</div>
+      <p>互动课件，点哪读哪、每日打卡记录进度、随堂小测验，主动开口练得更扎实。</p>
+      <span class="go" id="lockS">购买后解锁 →</span>
     </div>
   </div>
-</section>
 
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="wrap">
-    <div class="shead">
-      <span class="tag">产品矩阵</span>
-      <h2>面向不同教学场景的数字产品</h2>
-      <p>从单堂课到整个学科体系，总有一款适合你。</p>
-    </div>
-    <div class="grid2">
-      <div class="prod">
-        <div class="banner" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">✦</div>
-        <div class="body">
-          <h3>智能课件包</h3>
-          <p>覆盖中小学全学科的 AI 课件生成，按教材版本与单元一键成课。</p>
-          <div class="tags"><span class="ptag">全学科</span><span class="ptag">教材匹配</span><span class="ptag">即用模板</span></div>
-        </div>
-      </div>
-      <div class="prod">
-        <div class="banner" style="background:linear-gradient(135deg,#06b6d4,#0ea5e9)">▤</div>
-        <div class="body">
-          <h3>互动题库系统</h3>
-          <p>海量智能出题与自动批改，支持随堂练、单元测与个性化错题本。</p>
-          <div class="tags"><span class="ptag">自动出题</span><span class="ptag">智能批改</span><span class="ptag">错题本</span></div>
-        </div>
-      </div>
-      <div class="prod">
-        <div class="banner" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)">▷</div>
-        <div class="body">
-          <h3>数字教材 / H5 课程</h3>
-          <p>把教材变成可交互的数字课程，内嵌动画、音视频与即时测验。</p>
-          <div class="tags"><span class="ptag">交互式</span><span class="ptag">可发布</span><span class="ptag">移动端</span></div>
-        </div>
-      </div>
-      <div class="prod">
-        <div class="banner" style="background:linear-gradient(135deg,#10b981,#06b6d4)">◷</div>
-        <div class="body">
-          <h3>教学数据看板</h3>
-          <p>面向学校与机构的学情大盘，掌握教学质量与学生成长轨迹。</p>
-          <div class="tags"><span class="ptag">学情分析</span><span class="ptag">可视化</span><span class="ptag">机构版</span></div>
-        </div>
-      </div>
+  <div class="includes">
+    <h4>课程包含</h4>
+    <div class="igrid">
+      <div>30 节视频课（真人情景演示）</div>
+      <div>30 天交互自学课件（点读+测验）</div>
+      <div>全部对话中泰对照 + 拼音注音</div>
+      <div>每日打卡，进度看得见</div>
+      <div>发音速查卡 + 常用句手册</div>
+      <div>结业大复习与测验</div>
     </div>
   </div>
-</section>
 
-<!-- SHOP -->
-<section id="shop">
-  <div class="wrap">
-    <div class="shead">
-      <span class="tag">在售课件</span>
-      <h2>精选课件，即买即用</h2>
-      <p>付款后自动发货，下载即可上课。点击购买将跳转至微店下单页。</p>
-    </div>
-    <div class="shop-grid">
-      <div class="item">
-        <div class="cover" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">✦<span class="lvl">初中 · 物理</span></div>
-        <div class="ibody">
-          <h3>初中物理全册课件包</h3>
-          <p class="idesc">含动画演示、随堂习题与板书设计，覆盖整学期重难点。</p>
-          <div class="meta"><span class="now">¥39</span><span class="old">¥99</span><span class="sold">已售 1.2k</span></div>
-          <a class="buy" href="#" data-buy>立即购买 →</a>
-        </div>
-      </div>
-      <div class="item">
-        <div class="cover" style="background:linear-gradient(135deg,#06b6d4,#0ea5e9)">▤<span class="lvl">小学 · 数学</span></div>
-        <div class="ibody">
-          <h3>小学数学互动题库</h3>
-          <p class="idesc">按知识点自动出题，含详解与错题本，适配课堂与课后练习。</p>
-          <div class="meta"><span class="now">¥29</span><span class="old">¥69</span><span class="sold">已售 860</span></div>
-          <a class="buy" href="#" data-buy>立即购买 →</a>
-        </div>
-      </div>
-      <div class="item">
-        <div class="cover" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)">▷<span class="lvl">通用 · 模板</span></div>
-        <div class="ibody">
-          <h3>精美课件模板 100 套</h3>
-          <p class="idesc">多学科可编辑 PPT/H5 模板，替换内容即可生成专业课件。</p>
-          <div class="meta"><span class="now">¥19</span><span class="old">¥49</span><span class="sold">已售 3.5k</span></div>
-          <a class="buy" href="#" data-buy>立即购买 →</a>
-        </div>
-      </div>
-    </div>
-    <p class="shop-note">温馨提示：虚拟商品一经售出不支持退款，下载链接长期有效。</p>
-  </div>
-</section>
-
-<!-- HOW -->
-<section id="how">
-  <div class="wrap">
-    <div class="shead">
-      <span class="tag">使用流程</span>
-      <h2>三步，从想法到一堂好课</h2>
-      <p>无需任何设计或技术基础，几分钟产出专业课件。</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <h3>描述你的课</h3>
-        <p>选择学科、年级与课题，或直接上传你的教案文档，告诉 AI 你想教什么。</p>
-      </div>
-      <div class="step">
-        <h3>AI 生成与编辑</h3>
-        <p>系统秒出课件、习题与动画，你可在线微调内容、风格与版式，所见即所得。</p>
-      </div>
-      <div class="step">
-        <h3>一键发布上课</h3>
-        <p>导出多种格式或推送到课堂大屏与学生端，课后自动汇总学情数据。</p>
-      </div>
+  <div class="outline">
+    <h4>30天学习路线</h4>
+    <div class="weeks">
+      <div class="week"><div class="wk">WEEK 1</div><div class="wt">打招呼与基础</div><div class="wd">你好·谢谢·自我介绍·数字·礼貌用语</div></div>
+      <div class="week"><div class="wk">WEEK 2</div><div class="wt">餐厅与美食</div><div class="wd">点餐·味道·饮料水果·餐厅全流程</div></div>
+      <div class="week"><div class="wk">WEEK 3</div><div class="wt">出行与旅游</div><div class="wd">问路·打车·住宿·砍价·紧急求助</div></div>
+      <div class="week"><div class="wk">WEEK 4</div><div class="wt">进阶与综合</div><div class="wd">情感表达·打电话·看病·综合情景·结业</div></div>
     </div>
   </div>
-</section>
 
-<!-- STATS -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="band">
-      <div><div class="n">90%</div><div class="l">备课时间节省</div></div>
-      <div><div class="n">30+</div><div class="l">学科覆盖</div></div>
-      <div><div class="n">500+</div><div class="l">合作学校机构</div></div>
-      <div><div class="n">24/7</div><div class="l">AI 随时待命</div></div>
+  <div class="cta">
+    <h3>试看满意，立即拥有全部 30 天</h3>
+    <p>第 1 节免费试看 · 第 2–3 节 ¥9.9 体验 · 全部 30 节 + 自学交互课件 ¥199</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a id="buy99" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)">¥9.9 体验装</a>
+      <a id="buyBtn">¥199 购买全课</a>
     </div>
   </div>
-</section>
 
-<!-- PRICING -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="shead">
-      <span class="tag">价格方案</span>
-      <h2>适合每一位老师与每一所学校</h2>
-      <p>先免费体验核心功能，需要时再升级。</p>
-    </div>
-    <div class="grid3 price">
-      <div class="plan">
-        <h3>个人版</h3>
-        <div class="price">¥0<span>/月</span></div>
-        <div class="desc">适合个人老师尝鲜使用</div>
-        <ul>
-          <li>每月 10 份课件生成</li>
-          <li>基础习题与导出</li>
-          <li>公共模板库</li>
-          <li>社区支持</li>
-        </ul>
-        <a href="#cta" class="btn btn-ghost" style="justify-content:center">免费开始</a>
-      </div>
-      <div class="plan hot">
-        <span class="ribbon">最受欢迎</span>
-        <h3>专业版</h3>
-        <div class="price">¥39<span>/月</span></div>
-        <div class="desc">适合活跃一线教师</div>
-        <ul>
-          <li>无限课件与习题生成</li>
-          <li>多媒体动画与 H5 导出</li>
-          <li>学情分析报告</li>
-          <li>专属模板与优先生成</li>
-          <li>邮件 + 在线客服</li>
-        </ul>
-        <a href="#cta" class="btn btn-primary" style="justify-content:center">立即升级</a>
-      </div>
-      <div class="plan">
-        <h3>学校 / 机构版</h3>
-        <div class="price">定制<span></span></div>
-        <div class="desc">适合学校与教育机构</div>
-        <ul>
-          <li>团队协作与资源库</li>
-          <li>教学数据看板</li>
-          <li>账号统一管理</li>
-          <li>私有部署可选</li>
-          <li>专属客户成功经理</li>
-        </ul>
-        <a href="#cta" class="btn btn-ghost" style="justify-content:center">联系我们</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section id="cta">
-  <div class="wrap">
-    <div class="finalcta">
-      <h2>把你的下一堂课，交给 AI 一起备</h2>
-      <p>立即注册，免费生成你的第一份智能课件，体验高效教学的全新方式。</p>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-        <a href="#" class="btn btn-primary">免费注册 →</a>
-        <a href="#" class="btn btn-ghost">预约产品演示</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="logo" style="margin-bottom:14px"><span class="mark">智</span>智学 AI</div>
-        <p style="font-size:14px;color:var(--mut);max-width:300px">AI 驱动的智能教育课件与数字产品平台，让每一位老师都能轻松创造好课。</p>
-      </div>
-      <div><h4>产品</h4><ul><li><a href="#features">核心能力</a></li><li><a href="#products">产品矩阵</a></li><li><a href="#pricing">价格方案</a></li></ul></div>
-      <div><h4>资源</h4><ul><li><a href="#">使用教程</a></li><li><a href="#">模板中心</a></li><li><a href="#">帮助文档</a></li></ul></div>
-      <div><h4>关于</h4><ul><li><a href="#">关于我们</a></li><li><a href="#">联系合作</a></li><li><a href="#">加入我们</a></li></ul></div>
-    </div>
-    <div class="fbot">
-      <span>© 2026 智学 AI · 保留所有权利</span>
-      <span>隐私政策 · 服务条款</span>
-    </div>
-  </div>
-</footer>
+  <footer>30天泰语开口说 · 视频版 + 自学交互版 · © 2026</footer>
+</div>
 
 <script>
-  /* ===== 在这里填你的微店链接 =====
-     1) 想让所有「购买」按钮都跳到店铺首页：填下面这个 SHOP_URL 即可。
-     2) 想让每件课件跳到各自的商品页：在上面对应的 <a ... data-buy> 标签里，
-        把 href="#" 改成该商品的微店链接即可（会优先生效）。     */
-  var SHOP_URL = ""; // 例如 "https://weidian.com/?userid=你的店铺ID"
-  document.querySelectorAll('a[data-buy]').forEach(function(a){
-    if(a.getAttribute('href') === '#' && SHOP_URL){
-      a.setAttribute('href', SHOP_URL);
-    }
-    a.addEventListener('click', function(e){
-      if(a.getAttribute('href') === '#'){
-        e.preventDefault();
-        alert('购买链接还没填写哦～请在网页代码底部把 SHOP_URL 改成你的微店链接。');
-      } else {
-        a.setAttribute('target','_blank');
-      }
-    });
-  });
+  /* 把购买链接换成你的微店/付款链接即可 */
+  var BUY_99 = "";   // ¥9.9 体验装付款链接
+  var BUY_199 = "";  // ¥199 全课付款链接
+  function buy199(){ if(BUY_199){ window.open(BUY_199,'_blank'); } else { alert('¥199 全课购买链接还没填～在代码底部把 BUY_199 改成你的微店/付款链接即可。'); } }
+  function buy99(){ if(BUY_99){ window.open(BUY_99,'_blank'); } else { alert('¥9.9 体验装购买链接还没填～在代码底部把 BUY_99 改成付款链接即可。'); } }
+  document.getElementById('buyBtn').onclick=buy199;
+  document.getElementById('buy99').onclick=buy99;
+  document.getElementById('lockS').onclick=buy199;
 </script>
 </body>
 </html>
