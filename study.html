@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>30天泰语开口说 · 自学交互版</title>
+<style>
+  :root{--bg:#F2EDE1;--bg2:#FBF9F3;--card:#fff;--brand:#0D2A4A;--accent:#B8860B;--accent2:#D4A574;--text:#1A1A1A;--soft:#4A4A4A;--muted:#8C8C8C;--line:#E5E0D5;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.6}
+  .app{max-width:760px;margin:0 auto}a{text-decoration:none;color:inherit}
+  .top{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  .top .home{font-size:14px;color:var(--brand);font-weight:600}.top .ttl{font-family:var(--serif);font-weight:700;color:var(--brand);font-size:16px}
+  .hero{padding:26px 20px;text-align:center}
+  .hero .ic{font-size:34px}.hero h1{font-family:var(--serif);font-size:23px;color:var(--brand);margin:6px 0 4px}
+  .hero p{font-size:14px;color:var(--soft)}
+  .banner{background:linear-gradient(135deg,#B8860B,#D4A574);color:#fff;text-align:center;padding:14px;font-size:14px;font-weight:600}
+  .banner b{color:#fff;text-decoration:underline}
+  .sec{font-size:13px;font-weight:700;color:var(--accent);padding:18px 18px 8px;letter-spacing:1px}
+  .list{padding:0 12px}
+  .lesson{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.15s}
+  .lesson:active{transform:scale(.99)}.lesson:hover{border-color:var(--accent2)}
+  .num{width:40px;height:40px;border-radius:10px;background:#f0f1f4;color:var(--brand);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+  .num small{font-size:9px;color:var(--muted);font-weight:600}.num b{font-size:16px}
+  .li{flex:1;min-width:0}.li .lt{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .ld{font-size:12px;color:var(--muted)}
+  .tagf{font-size:11px;font-weight:700;color:#4F7A52;background:#EAF2EA;padding:3px 8px;border-radius:6px;flex:none}
+  .tag99{font-size:11px;font-weight:700;color:#B8860B;background:#FBF1DC;padding:3px 8px;border-radius:6px;flex:none}
+  .tagfull{font-size:11px;font-weight:700;color:#8C8C8C;background:#eee;padding:3px 8px;border-radius:6px;flex:none}
+  .lock{opacity:.62}
+  .buybar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;padding:12px 16px;z-index:25}
+  .buybar a{flex:1;text-align:center;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer}
+  .b99{background:#FBF1DC;color:#B8860B;border:1px solid var(--accent2)}.b199{background:linear-gradient(135deg,#D4A574,#B8860B);color:#fff}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 18px 40px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><a class="home" href="index.html">← 首页</a><span class="ttl">📝 自学交互版</span></div>
+  <div class="hero">
+    <div class="ic">📝</div>
+    <h1>点读 · 打卡 · 测验</h1>
+    <p>点哪读哪、每日打卡、随堂小测验，主动开口练得更扎实</p>
+  </div>
+  <div class="banner">第 1 天免费试学 · 第 2–3 天 <b>¥9.9</b> · 全部 30 天 <b>¥199</b></div>
+  <div id="list"></div>
+  <div class="buybar">
+    <a class="b99" id="buy99">¥9.9 解锁体验装</a>
+    <a class="b199" id="buy199">¥199 购买全课</a>
+  </div>
+  <footer>付款后通过微信发送全部课件，永久学习 🌟</footer>
+</div>
+<script>
+  var LESSONS=[{"day": 1, "title": "开启泰语你好与谢谢", "tier": "free"}, {"day": 2, "title": "自我介绍我叫…", "tier": "t99"}, {"day": 3, "title": "你好吗我很好", "tier": "t99"}, {"day": 4, "title": "对不起与请", "tier": "full"}, {"day": 5, "title": "数字 0–10 与“多少钱”", "tier": "full"}, {"day": 6, "title": "数字 11–100 与买东西", "tier": "full"}, {"day": 7, "title": "第一周复习 + 礼貌之道", "tier": "full"}, {"day": 8, "title": "我从哪里来国籍", "tier": "full"}, {"day": 9, "title": "我的家人", "tier": "full"}, {"day": 10, "title": "时间与星期", "tier": "full"}, {"day": 11, "title": "餐厅点餐(上)", "tier": "full"}, {"day": 12, "title": "味道与口味", "tier": "full"}, {"day": 13, "title": "饮料与水果", "tier": "full"}, {"day": 14, "title": "第二周复习餐厅全流程", "tier": "full"}, {"day": 15, "title": "问路与方向", "tier": "full"}, {"day": 16, "title": "交通与打车", "tier": "full"}, {"day": 17, "title": "酒店住宿", "tier": "full"}, {"day": 18, "title": "购物与砍价进阶", "tier": "full"}, {"day": 19, "title": "颜色与大小", "tier": "full"}, {"day": 20, "title": "紧急求助", "tier": "full"}, {"day": 21, "title": "第三周复习旅游一天", "tier": "full"}, {"day": 22, "title": "喜欢与不喜欢", "tier": "full"}, {"day": 23, "title": "天气与季节", "tier": "full"}, {"day": 24, "title": "身体不适与看病", "tier": "full"}, {"day": 25, "title": "约时间与邀约", "tier": "full"}, {"day": 26, "title": "打电话", "tier": "full"}, {"day": 27, "title": "赞美与情感表达", "tier": "full"}, {"day": 28, "title": "告别与祝福", "tier": "full"}, {"day": 29, "title": "综合情景游客的一天", "tier": "full"}, {"day": 30, "title": "毕业大复习 + 结业测验", "tier": "full"}];
+  var weeks=[{n:"第一周 · 打招呼与基础",r:[1,7]},{n:"第二周 · 餐厅与美食",r:[8,14]},{n:"第三周 · 出行与旅游",r:[15,21]},{n:"第四周 · 进阶与综合",r:[22,30]}];
+  /* 购买链接：填你的微信小店商品链接 */
+  var BUY_99="", BUY_199="";
+  function go99(){ BUY_99?window.open(BUY_99,'_blank'):alert('¥9.9 体验装购买链接还没填～'); }
+  function go199(){ BUY_199?window.open(BUY_199,'_blank'):alert('¥199 全课购买链接还没填～'); }
+  document.getElementById('buy99').onclick=go99;
+  document.getElementById('buy199').onclick=go199;
+  var listEl=document.getElementById('list');
+  weeks.forEach(function(w){
+    var s=document.createElement('div');s.className='sec';s.textContent=w.n;listEl.appendChild(s);
+    var box=document.createElement('div');box.className='list';
+    LESSONS.filter(function(l){return l.day>=w.r[0]&&l.day<=w.r[1];}).forEach(function(l){
+      var row=document.createElement('div');row.className='lesson'+(l.tier==='free'?'':' lock');
+      var tag=l.tier==='free'?'<span class="tagf">免费试学</span>':(l.tier==='t99'?'<span class="tag99">¥9.9</span>':'<span class="tagfull">🔒 ¥199</span>');
+      row.innerHTML='<div class="num"><small>DAY</small><b>'+l.day+'</b></div><div class="li"><div class="lt">'+l.title+'</div><div class="ld">第 '+l.day+' 天</div></div>'+tag;
+      row.onclick=function(){ if(l.tier==='free'){location.href='study_day01.html';} else if(l.tier==='t99'){go99();} else {go199();} };
+      box.appendChild(row);
+    });
+    listEl.appendChild(box);
+  });
+</script>
+</body>
+</html>
